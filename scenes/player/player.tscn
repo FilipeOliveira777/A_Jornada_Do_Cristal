@@ -632,6 +632,7 @@ texture_repeat = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1200401371]
 texture_filter = 1
 texture_repeat = 1
+position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_su313")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2110620545]
@@ -642,4 +643,6 @@ texture_repeat = 1
 position = Vector2(1, -16.000002)
 scale = Vector2(2.5585938, 2.5078125)
 sprite_frames = SubResource("SpriteFrames_p47bc")
-animation = &"shield_right"
+animation = &"idle_down"
+frame = 5
+frame_progress = 1.0

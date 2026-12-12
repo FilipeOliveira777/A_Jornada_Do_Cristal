@@ -40,7 +40,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8tekh"]
-radius = 13.038404
+radius = 9.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_su313"]
 radius = 84.59315
@@ -62,7 +62,7 @@ animation = &"spider_idle"
 frame_progress = 0.16430302
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726827339]
-position = Vector2(0, -7)
+position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_8tekh")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1660293228]

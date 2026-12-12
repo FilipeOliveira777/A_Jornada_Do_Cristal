@@ -1,0 +1,392 @@
+[gd_scene format=3 uid="uid://ust6l7gvolt5"]
+
+[ext_resource type="Texture2D" uid="uid://b2e3hr6vmvolw" path="res://assets/images/ui/Cristais Mágicos Luminosos em Pixel Art.png" id="1_jhqcx"]
+[ext_resource type="Script" uid="uid://d1mqjlyg1hcte" path="res://scripts/menus/victory_screen.gd" id="1_uk0h0"]
+[ext_resource type="FontFile" uid="uid://c501qnl03fest" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_5ygfi"]
+[ext_resource type="Script" uid="uid://mortjke2r4o4" path="res://scripts/menus/victory_animation.gd" id="3_l67ne"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uk0h0"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 80.0
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+gravity = Vector3(0, -8, 0)
+scale_min = 2.0
+scale_max = 4.0
+color = Color(0.32941177, 0.8745098, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_om35v"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ygfi"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09019608, 0.41960785, 0.2627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uk0h0"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0627451, 0.3019608, 0.19607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l67ne"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14509805, 0.5411765, 0.34509805, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8784314, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yg54c"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mufjf"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0627451, 0.1254902, 0.21568628, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ewew8"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.28627452, 0.42352942, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8784314, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ts3wv"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a67s2"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0627451, 0.1254902, 0.21568628, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12rht"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.28627452, 0.42352942, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8784314, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6vah"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_th0l4"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0627451, 0.1254902, 0.21568628, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g45pb"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16078432, 0.28627452, 0.42352942, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8784314, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="VictoryScreen" type="CanvasLayer" unique_id=1474022501]
+process_mode = 3
+visible = false
+script = ExtResource("1_uk0h0")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=501786401]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7019608)
+
+[node name="Celebration" type="Control" parent="." unique_id=1024332024]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrystalSprite" type="TextureRect" parent="Celebration" unique_id=1126345320]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 110.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -85)
+texture = ExtResource("1_jhqcx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MagicParticles" type="GPUParticles2D" parent="Celebration" unique_id=2056357814]
+position = Vector2(585, 255)
+emitting = false
+amount = 45
+lifetime = 2.0
+randomness = 0.3
+process_material = SubResource("ParticleProcessMaterial_uk0h0")
+
+[node name="VictoryTitle" type="Label" parent="Celebration" unique_id=2032370028]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -33.0
+offset_right = 268.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 55)
+theme_override_colors/font_color = Color(1, 0.83137256, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("2_5ygfi")
+theme_override_font_sizes/font_size = 38
+text = "VITORIA!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VictoryAnimation" type="Node2D" parent="Celebration" unique_id=834727915]
+process_mode = 3
+script = ExtResource("3_l67ne")
+
+[node name="VictoryMenu" type="Control" parent="." unique_id=1690540775]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VictoryMenu" unique_id=469996818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="VictoryMenu/CenterContainer" unique_id=397275868]
+custom_minimum_size = Vector2(450, 390)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_om35v")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryMenu/CenterContainer/Panel" unique_id=642604493]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="VictoryMessage" type="Label" parent="VictoryMenu/CenterContainer/Panel/VBoxContainer" unique_id=658825371]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83137256, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("2_5ygfi")
+theme_override_font_sizes/font_size = 16
+text = "A JORNADA FOI CONCLUIDA!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="VictoryMenu/CenterContainer/Panel/VBoxContainer" unique_id=620967784]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_5ygfi")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_5ygfi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uk0h0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l67ne")
+text = "CONTINUAR"
+
+[node name="RestartButton" type="Button" parent="VictoryMenu/CenterContainer/Panel/VBoxContainer" unique_id=303712868]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_5ygfi")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_yg54c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mufjf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ewew8")
+text = "REINICIAR"
+
+[node name="MainMenuButton" type="Button" parent="VictoryMenu/CenterContainer/Panel/VBoxContainer" unique_id=1241332022]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_5ygfi")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_ts3wv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a67s2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_12rht")
+text = "MENU PRINCIPAL"
+
+[node name="QuitButton" type="Button" parent="VictoryMenu/CenterContainer/Panel/VBoxContainer" unique_id=1915932032]
+custom_minimum_size = Vector2(300, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_5ygfi")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_f6vah")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_th0l4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g45pb")
+text = "SAIR DO JOGO"

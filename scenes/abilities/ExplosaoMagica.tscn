@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cv7lmiahabv30"]
+
+[ext_resource type="Texture2D" uid="uid://dvkt44mige3hy" path="res://assets/sprites/Proprios/Sprite_Explosion-01.png" id="1_1grkb"]
+[ext_resource type="Script" uid="uid://k4naxf8anitv" path="res://scripts/abilities/explosao_magica.gd" id="2_xod2d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xod2d"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bns35"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wx5v"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uuh4e"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkloi"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bm3v"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjd72"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phuu0"]
+atlas = ExtResource("1_1grkb")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oh2vw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xod2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bns35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wx5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uuh4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkloi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bm3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjd72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phuu0")
+}],
+"loop": 0,
+"name": &"Explosion",
+"speed": 10.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=2125546574]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_oh2vw")
+animation = &"Explosion"
+frame = 7
+frame_progress = 1.0
+script = ExtResource("2_xod2d")

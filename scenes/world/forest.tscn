@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://cv0xn7axhdklw" path="res://scripts/systems/hud.gd" id="3_bpy6v"]
 [ext_resource type="PackedScene" uid="uid://bv44j3ukcbyf3" path="res://scenes/objects/crystal.tscn" id="3_tvyim"]
 [ext_resource type="PackedScene" uid="uid://ocnbc851mq5m" path="res://scenes/enemies/forest_creature.tscn" id="4_uuut2"]
+[ext_resource type="PackedScene" uid="uid://cm7e1o4dd6jfg" path="res://scenes/menus/pause_menu.tscn" id="8_bowih"]
+[ext_resource type="PackedScene" uid="uid://ust6l7gvolt5" path="res://scenes/menus/victory_screen.tscn" id="9_vcop0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_euhvq"]
 texture = ExtResource("1_euhvq")
@@ -547,16 +549,30 @@ tile_set = SubResource("TileSet_8tekh")
 script = ExtResource("3_bpy6v")
 
 [node name="CrystalLabel" type="Label" parent="HUD" unique_id=97364827]
-offset_left = 28.0
-offset_top = 88.0
-offset_right = 152.0
-offset_bottom = 116.0
+offset_left = 900.0
+offset_top = 20.0
+offset_right = 1024.0
+offset_bottom = 48.0
 theme_override_colors/font_color = Color(0.9490196, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 12
 text = "Cristais: 0 / 0"
 
 [node name="HealthLabel" type="Label" parent="HUD" unique_id=207366304]
 offset_left = 20.0
-offset_top = 57.0
+offset_top = 20.0
 offset_right = 60.0
-offset_bottom = 80.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 12
+
+[node name="MagicLabel" type="Label" parent="HUD" unique_id=638208442]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 202.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.20784314, 0.8117647, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Q - EXPLOSÃO: PRONTA"
+
+[node name="CanvasLayer" parent="." unique_id=1747595640 instance=ExtResource("8_bowih")]
+
+[node name="VictoryScreen" parent="." unique_id=1474022501 instance=ExtResource("9_vcop0")]

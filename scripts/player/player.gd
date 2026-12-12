@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal health_changed(current_health: int, max_health: int)
+signal explosion_availability_changed(available: bool)
 
 @export var speed: float = 120.0
 @export var attack_offset_distance: float = 8.0
@@ -12,8 +13,15 @@ var current_health: int
 # Ataque
 @export var attack_damage: int = 20
 @export var attack_range: float = 45.0
+#explosion damage
+@export var explosion_damage: int = 30
+#cooldown explosion
+@export var explosion_cooldown: float = 3.0
+var can_cast_explosion: bool = true
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+# Explosão Mágica
+var explosion_scene: PackedScene = preload("res://scenes/abilities/ExplosaoMagica.tscn")
 
 var last_direction: String = "down"
 var is_attacking: bool = false
@@ -41,6 +49,11 @@ func _physics_process(_delta: float) -> void:
 		return
 	else:
 		is_shielding = false
+
+	if Input.is_action_just_pressed("magic_explosion"):
+		cast_explosion()
+		return
+
 
 	if Input.is_action_just_pressed("attack"):
 		start_attack()
@@ -141,6 +154,11 @@ func _on_animation_finished() -> void:
 
 # Recebe dano
 func take_damage(amount: int) -> void:
+	# Impede receber dano enquanto o escudo estiver ativo
+	if is_shielding:
+		print("Ataque bloqueado pelo escudo!")
+		return
+
 	current_health = maxi(0, current_health - amount)
 
 	print("Dano recebido: ", amount)
@@ -155,3 +173,57 @@ func take_damage(amount: int) -> void:
 func die() -> void:
 	print("O jogador morreu!")
 	get_tree().reload_current_scene()
+
+
+
+func cast_explosion() -> void:
+	if not can_cast_explosion:
+		return
+
+	can_cast_explosion = false
+	explosion_availability_changed.emit(false)
+
+	var explosion = explosion_scene.instantiate()
+	get_tree().current_scene.add_child(explosion)
+
+	var target_position := global_position
+	var nearest_enemy = null
+	var nearest_distance := 150.0
+
+	# Procura o inimigo mais próximo
+	var enemies = get_tree().get_nodes_in_group("enemy")
+
+	for enemy in enemies:
+		if not is_instance_valid(enemy):
+			continue
+
+		var distance = global_position.distance_to(enemy.global_position)
+
+		if distance <= nearest_distance:
+			nearest_distance = distance
+			nearest_enemy = enemy
+
+	# Se encontrar inimigo, aparece nele
+	if nearest_enemy != null:
+		target_position = nearest_enemy.global_position
+	else:
+		# Sem inimigo, aparece na frente do jogador
+		match last_direction:
+			"right":
+				target_position += Vector2.RIGHT * 70.0
+			"left":
+				target_position += Vector2.LEFT * 70.0
+			"down":
+				target_position += Vector2.DOWN * 70.0
+			"up":
+				target_position += Vector2.UP * 70.0
+
+	explosion.global_position = target_position
+	
+	# Aplica dano mágico se a explosão atingir um inimigo
+	if nearest_enemy != null and nearest_enemy.has_method("take_damage"):
+		nearest_enemy.take_damage(explosion_damage)
+	# Aguarda o cooldown terminar
+	await get_tree().create_timer(explosion_cooldown).timeout
+	can_cast_explosion = true
+	explosion_availability_changed.emit(true)

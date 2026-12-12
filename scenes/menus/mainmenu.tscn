@@ -144,7 +144,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_ogrbc")
-stretch_mode = 5
+expand_mode = 1
+stretch_mode = 4
 
 [node name="DarkOverlay (ColorRect)" type="ColorRect" parent="." unique_id=1998535850]
 layout_mode = 1
@@ -169,11 +170,13 @@ visible = false
 script = ExtResource("3_h388y")
 
 [node name="CrystalSprite" type="Sprite2D" parent="CrystalEffect" unique_id=1805909420]
+visible = false
 position = Vector2(509.03952, 608.4375)
 scale = Vector2(0.09510353, 0.08874508)
 texture = ExtResource("4_fffel")
 
 [node name="CrystalLight" type="PointLight2D" parent="CrystalEffect" unique_id=1664490874]
+visible = false
 color = Color(0.33333334, 0.8117647, 1, 1)
 energy = 0.8
 texture_scale = 2.0

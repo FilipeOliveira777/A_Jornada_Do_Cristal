@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://csq6y7yrhfbrp"]
+
+[ext_resource type="Texture2D" uid="uid://duwelonjtocu" path="res://assets/images/ui/menu_background.png" id="1_bp0ux"]
+[ext_resource type="Script" uid="uid://bd0xe8a3xxo7t" path="res://scripts/menus/options_menu.gd" id="1_ohqpn"]
+[ext_resource type="FontFile" uid="uid://c501qnl03fest" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_60mby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp0ux"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_60mby"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3aff8"]
+bg_color = Color(0.0627451, 0.1254902, 0.21568628, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ohqpn"]
+bg_color = Color(0.16078432, 0.28627452, 0.42352942, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8784314, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="OptionsMenu" type="Control" unique_id=2054647865]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ohqpn")
+
+[node name="Background" type="TextureRect" parent="." unique_id=571890894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bp0ux")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="DarkOverlay" type="ColorRect" parent="." unique_id=1229709690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1745140107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=1634357061]
+custom_minimum_size = Vector2(650, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bp0ux")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=9117746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=1505650424]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83137256, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 30
+text = "OPÇÕES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="CenterContainer/Panel/VBoxContainer" unique_id=1555696654]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+current_tab = 1
+
+[node name="ÁUDIO" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer" unique_id=1442278447]
+visible = false
+layout_mode = 2
+tooltip_text = "ÁUDIO"
+theme_override_constants/separation = 24
+alignment = 1
+metadata/_tab_index = 0
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO" unique_id=1647746897]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO/MusicRow" unique_id=894863649]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 12
+text = "MÚSICA"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO/MusicRow" unique_id=805027696]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+value = 100.0
+
+[node name="MasterRow" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO" unique_id=1506470965]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="MasterLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO/MasterRow" unique_id=719030585]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 12
+text = "VOLUME GERAL"
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO/MasterRow" unique_id=1201812865]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+value = 100.0
+
+[node name="SFXRow" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO" unique_id=2106224708]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SFXLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO/SFXRow" unique_id=311680828]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 12
+text = "EFEITOS SONOROS"
+vertical_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="CenterContainer/Panel/VBoxContainer/TabContainer/ÁUDIO/SFXRow" unique_id=729399534]
+custom_minimum_size = Vector2(250, 40)
+layout_mode = 2
+value = 100.0
+
+[node name="VÍDEO" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer" unique_id=172173194]
+layout_mode = 2
+tooltip_text = "VÍDEO"
+theme_override_constants/separation = 30
+alignment = 1
+metadata/_tab_index = 1
+
+[node name="FullscreenCheck" type="CheckBox" parent="CenterContainer/Panel/VBoxContainer/TabContainer/VÍDEO" unique_id=1098920858]
+custom_minimum_size = Vector2(400, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 14
+text = "TELA CHEIA"
+
+[node name="ResolutionRow" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer/VÍDEO" unique_id=1549644099]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ResolutionLabel" type="Label" parent="CenterContainer/Panel/VBoxContainer/TabContainer/VÍDEO/ResolutionRow" unique_id=748707410]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 12
+text = "RESOLUÇÃO"
+vertical_alignment = 1
+
+[node name="ResolutionOption" type="OptionButton" parent="CenterContainer/Panel/VBoxContainer/TabContainer/VÍDEO/ResolutionRow" unique_id=626245400]
+custom_minimum_size = Vector2(250, 45)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 12
+
+[node name="CONTROLES" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer" unique_id=186102754]
+visible = false
+layout_mode = 2
+tooltip_text = "CONTROLES"
+theme_override_constants/separation = 22
+alignment = 1
+metadata/_tab_index = 2
+
+[node name="ControlsText" type="Label" parent="CenterContainer/Panel/VBoxContainer/TabContainer/CONTROLES" unique_id=1708954495]
+custom_minimum_size = Vector2(0, 260)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 14
+text = "
+MOVIMENTAÇÃO
+
+ W - CIMA
+  S - BAIXO
+     A - ESQUERDA
+    D - DIREITA
+
+ATAQUE
+
+ESPAÇO  -  ATACAR
+
+INTERAÇÃO
+
+E  -  INTERAGIR
+
+PAUSA
+
+ESC  -  PAUSAR JOGO
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="CenterContainer/Panel/VBoxContainer" unique_id=584295866]
+custom_minimum_size = Vector2(260, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_60mby")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_60mby")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3aff8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ohqpn")
+text = "VOLTAR"
