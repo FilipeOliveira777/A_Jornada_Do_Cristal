@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://d1mqjlyg1hcte" path="res://scripts/menus/victory_screen.gd" id="1_uk0h0"]
 [ext_resource type="FontFile" uid="uid://c501qnl03fest" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_5ygfi"]
 [ext_resource type="Script" uid="uid://mortjke2r4o4" path="res://scripts/menus/victory_animation.gd" id="3_l67ne"]
+[ext_resource type="AudioStream" uid="uid://cdg7m1qkcp4um" path="res://assets/audio/ui/ui_hover.ogg" id="5_yg54c"]
+[ext_resource type="AudioStream" uid="uid://r1dv3u7u17hu" path="res://assets/audio/ui/ui_click.ogg" id="6_ewew8"]
+[ext_resource type="AudioStream" uid="uid://cxjn3v8pjvqwi" path="res://assets/audio/ui/victory_sound.ogg" id="7_mufjf"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uk0h0"]
 particle_flag_disable_z = true
@@ -390,3 +393,12 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_f6vah")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_th0l4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_g45pb")
 text = "SAIR DO JOGO"
+
+[node name="UIHoverSound" type="AudioStreamPlayer" parent="." unique_id=6524233]
+stream = ExtResource("5_yg54c")
+
+[node name="UIClickSound" type="AudioStreamPlayer" parent="." unique_id=461950851]
+stream = ExtResource("6_ewew8")
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=1261620204]
+stream = ExtResource("7_mufjf")

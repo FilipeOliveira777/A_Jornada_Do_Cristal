@@ -16,9 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://dthdi5cqw26i7" path="res://assets/sprites/Top_Down_Adventure_Pack_v.1.0/Top_Down_Adventure_Pack_v.1.0/Char_Sprites/char_shielded_static_left.png" id="14_kvlxm"]
 [ext_resource type="Texture2D" uid="uid://b3yaq4f2dkoil" path="res://assets/sprites/Top_Down_Adventure_Pack_v.1.0/Top_Down_Adventure_Pack_v.1.0/Char_Sprites/char_shielded_static_right.png" id="15_uf5tr"]
 [ext_resource type="Texture2D" uid="uid://cs0rsfubin2lu" path="res://assets/sprites/Top_Down_Adventure_Pack_v.1.0/Top_Down_Adventure_Pack_v.1.0/Char_Sprites/char_shielded_static_up.png" id="16_lgqa7"]
+[ext_resource type="AudioStream" uid="uid://cnli1yigch7id" path="res://assets/audio/magic/player_magic_explosion.ogg" id="17_lgqa7"]
+[ext_resource type="AudioStream" uid="uid://de17wlu7bvvj8" path="res://assets/audio/sword/player_sword_swing.ogg" id="18_8ydkj"]
+[ext_resource type="AudioStream" uid="uid://b6es52mqws8h5" path="res://assets/audio/footsteps/player_footsteps_grass.ogg" id="19_3j4b4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_su313"]
-radius = 21.213203
+radius = 13.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uygh0"]
 atlas = ExtResource("1_fm80t")
@@ -624,18 +627,16 @@ texture_filter = 1
 texture_repeat = 1
 collision_layer = 2
 collision_mask = 5
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1119841628]
-texture_filter = 1
-texture_repeat = 1
+motion_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1200401371]
 texture_filter = 1
 texture_repeat = 1
-position = Vector2(0, -2)
+position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_su313")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2110620545]
+position_smoothing_enabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1923080427]
 texture_filter = 1
@@ -643,6 +644,13 @@ texture_repeat = 1
 position = Vector2(1, -16.000002)
 scale = Vector2(2.5585938, 2.5078125)
 sprite_frames = SubResource("SpriteFrames_p47bc")
-animation = &"idle_down"
-frame = 5
-frame_progress = 1.0
+animation = &"idle_up"
+
+[node name="MagicSound" type="AudioStreamPlayer2D" parent="." unique_id=195510825]
+stream = ExtResource("17_lgqa7")
+
+[node name="SwordSound" type="AudioStreamPlayer2D" parent="." unique_id=1765043230]
+stream = ExtResource("18_8ydkj")
+
+[node name="FootstepsSound" type="AudioStreamPlayer2D" parent="." unique_id=1720555647]
+stream = ExtResource("19_3j4b4")

@@ -8,6 +8,9 @@ extends Control
 @onready var fullscreen_check: CheckBox = $CenterContainer/Panel/VBoxContainer/TabContainer/VÍDEO/FullscreenCheck
 @onready var resolution_option: OptionButton = $CenterContainer/Panel/VBoxContainer/TabContainer/VÍDEO/ResolutionRow/ResolutionOption
 
+@onready var hover_sound: AudioStreamPlayer = $UIHoverSound
+@onready var click_sound: AudioStreamPlayer = $UIClickSound
+
 var resolutions: Array[Vector2i] = [
 	Vector2i(1152, 648),
 	Vector2i(1280, 720),
@@ -48,6 +51,22 @@ func _ready() -> void:
 	_update_resolution_selection()
 	resolution_option.item_selected.connect(_on_resolution_selected)
 
+	# SONS DE HOVER
+	setup_button_sounds(master_slider)
+	setup_button_sounds(music_slider)
+	setup_button_sounds(sfx_slider)
+	setup_button_sounds(back_button)
+	setup_button_sounds(fullscreen_check)
+	setup_button_sounds(resolution_option)
+
+
+func setup_button_sounds(control: Control) -> void:
+	control.mouse_entered.connect(_on_control_hover)
+
+
+func _on_control_hover() -> void:
+	hover_sound.play()
+
 
 func _on_master_volume_changed(value: float) -> void:
 	var bus_index = AudioServer.get_bus_index("Master")
@@ -65,10 +84,14 @@ func _on_sfx_volume_changed(value: float) -> void:
 
 
 func _on_back_pressed() -> void:
+	click_sound.play()
+	await click_sound.finished
 	get_tree().change_scene_to_file("res://scenes/menus/mainmenu.tscn")
 
 
 func _on_fullscreen_toggled(enabled: bool) -> void:
+	click_sound.play()
+
 	if enabled:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
@@ -81,6 +104,8 @@ func _on_fullscreen_toggled(enabled: bool) -> void:
 func _on_resolution_selected(index: int) -> void:
 	if index < 0 or index >= resolutions.size():
 		return
+
+	click_sound.play()
 
 	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 		fullscreen_check.button_pressed = false

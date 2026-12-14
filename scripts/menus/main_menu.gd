@@ -1,9 +1,11 @@
-
 extends Control
 
 @onready var play_button: Button = $CenterContainer/MenuContainer_VBoxContainer/PlayButton
 @onready var options_button: Button = $CenterContainer/MenuContainer_VBoxContainer/OptionsButton
 @onready var quit_button: Button = $CenterContainer/MenuContainer_VBoxContainer/QuitButton
+
+@onready var hover_sound: AudioStreamPlayer = $UIHoverSound
+@onready var click_sound: AudioStreamPlayer = $UIClickSound
 
 
 func _ready() -> void:
@@ -24,6 +26,7 @@ func setup_button_animation(button: Button) -> void:
 
 
 func _on_button_hover(button: Button) -> void:
+	hover_sound.play()
 	animate_button(button, Vector2(1.05, 1.05))
 
 
@@ -39,12 +42,15 @@ func animate_button(button: Button, target_scale: Vector2) -> void:
 
 
 func _on_play_pressed() -> void:
+	click_sound.play()
 	get_tree().change_scene_to_file("res://scenes/world/forest.tscn")
 
 
 func _on_options_pressed() -> void:
+	click_sound.play()
 	get_tree().change_scene_to_file("res://scenes/menus/options_menu.tscn")
 
 
 func _on_quit_pressed() -> void:
+	click_sound.play()
 	get_tree().quit()

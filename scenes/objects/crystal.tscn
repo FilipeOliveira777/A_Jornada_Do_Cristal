@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn4u4qjgtw633" path="res://scripts/objects/crystal.gd" id="1_ldj1t"]
 [ext_resource type="Texture2D" uid="uid://1sejfmeycctn" path="res://assets/sprites/Proprios/cristal_magico-pulsando-Final-2.0 (1).png" id="2_ldj1t"]
+[ext_resource type="AudioStream" uid="uid://btqv5dtap42nm" path="res://assets/audio/crystal/crystal_pickup.ogg" id="3_poage"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_poage"]
 atlas = ExtResource("2_ldj1t")
@@ -100,3 +101,6 @@ texture_repeat = 1
 position = Vector2(-2, -6)
 scale = Vector2(10, 10)
 shape = SubResource("CapsuleShape2D_8e50l")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=1965763792]
+stream = ExtResource("3_poage")

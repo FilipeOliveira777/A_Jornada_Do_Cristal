@@ -12,7 +12,7 @@ var current_health: int
 
 # Ataque
 @export var attack_damage: int = 20
-@export var attack_range: float = 45.0
+@export var attack_range: float = 60.0
 #explosion damage
 @export var explosion_damage: int = 30
 #cooldown explosion
@@ -20,6 +20,11 @@ var current_health: int
 var can_cast_explosion: bool = true
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+
+@onready var sword_sound: AudioStreamPlayer2D = $SwordSound
+@onready var footsteps_sound: AudioStreamPlayer2D = $FootstepsSound
+@onready var magic_sound: AudioStreamPlayer2D = $MagicSound
+
 # Explosão Mágica
 var explosion_scene: PackedScene = preload("res://scenes/abilities/ExplosaoMagica.tscn")
 
@@ -32,7 +37,7 @@ func _ready() -> void:
 	health_changed.emit(current_health, max_health)
 
 	anim.animation_finished.connect(_on_animation_finished)
-
+	footsteps_sound.stream.loop = true
 
 func _physics_process(_delta: float) -> void:
 	if is_attacking:
@@ -69,6 +74,13 @@ func movement() -> void:
 	direction.y = Input.get_axis("move_up", "move_down")
 
 	direction = direction.normalized()
+	
+	if direction != Vector2.ZERO:
+		if not footsteps_sound.playing:
+			footsteps_sound.play()
+	else:
+		if footsteps_sound.playing:
+			footsteps_sound.stop()
 	velocity = direction * speed
 
 	move_and_slide()
@@ -97,6 +109,7 @@ func update_animation(direction: Vector2) -> void:
 func start_attack() -> void:
 	is_attacking = true
 	velocity = Vector2.ZERO
+	sword_sound.play()
 
 	match last_direction:
 		"right":
@@ -182,6 +195,7 @@ func cast_explosion() -> void:
 
 	can_cast_explosion = false
 	explosion_availability_changed.emit(false)
+	magic_sound.play()
 
 	var explosion = explosion_scene.instantiate()
 	get_tree().current_scene.add_child(explosion)

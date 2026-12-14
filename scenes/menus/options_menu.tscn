@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://duwelonjtocu" path="res://assets/images/ui/menu_background.png" id="1_bp0ux"]
 [ext_resource type="Script" uid="uid://bd0xe8a3xxo7t" path="res://scripts/menus/options_menu.gd" id="1_ohqpn"]
 [ext_resource type="FontFile" uid="uid://c501qnl03fest" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_60mby"]
+[ext_resource type="AudioStream" uid="uid://cdg7m1qkcp4um" path="res://assets/audio/ui/ui_hover.ogg" id="4_3aff8"]
+[ext_resource type="AudioStream" uid="uid://r1dv3u7u17hu" path="res://assets/audio/ui/ui_click.ogg" id="5_7rumi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp0ux"]
 content_margin_left = 24.0
@@ -254,9 +256,9 @@ ATAQUE
 
 ESPAÇO  -  ATACAR
 
-INTERAÇÃO
+HABILIDADE
 
-E  -  INTERAGIR
+Q  -  EXPLOSAO
 
 PAUSA
 
@@ -276,3 +278,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_60mby")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_3aff8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ohqpn")
 text = "VOLTAR"
+
+[node name="UIHoverSound" type="AudioStreamPlayer" parent="." unique_id=962772045]
+stream = ExtResource("4_3aff8")
+
+[node name="UIClickSound" type="AudioStreamPlayer" parent="." unique_id=894157541]
+stream = ExtResource("5_7rumi")

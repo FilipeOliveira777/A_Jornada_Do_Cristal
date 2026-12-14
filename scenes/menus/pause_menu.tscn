@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ci5f82t87xnva" path="res://scripts/menus/pause_menu.gd" id="1_fwndu"]
 [ext_resource type="FontFile" uid="uid://c501qnl03fest" path="res://assets/fonts/PressStart2P-Regular.ttf" id="2_7unhi"]
+[ext_resource type="AudioStream" uid="uid://cdg7m1qkcp4um" path="res://assets/audio/ui/ui_hover.ogg" id="3_gsnt3"]
+[ext_resource type="AudioStream" uid="uid://r1dv3u7u17hu" path="res://assets/audio/ui/ui_click.ogg" id="4_2wrho"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgi6y"]
 content_margin_left = 24.0
@@ -243,3 +245,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_eyfc8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gqhbq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xiui8")
 text = "SAIR DO JOGO"
+
+[node name="UIHoverSound" type="AudioStreamPlayer" parent="." unique_id=289386705]
+stream = ExtResource("3_gsnt3")
+
+[node name="UIClickSound" type="AudioStreamPlayer" parent="." unique_id=439219701]
+stream = ExtResource("4_2wrho")
