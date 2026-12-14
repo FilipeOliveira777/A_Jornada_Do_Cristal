@@ -128,7 +128,7 @@ vertical_alignment = 1
 [node name="TabContainer" type="TabContainer" parent="CenterContainer/Panel/VBoxContainer" unique_id=1555696654]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
-current_tab = 1
+current_tab = 2
 
 [node name="ÁUDIO" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer" unique_id=1442278447]
 visible = false
@@ -196,6 +196,7 @@ layout_mode = 2
 value = 100.0
 
 [node name="VÍDEO" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer" unique_id=172173194]
+visible = false
 layout_mode = 2
 tooltip_text = "VÍDEO"
 theme_override_constants/separation = 30
@@ -232,7 +233,6 @@ theme_override_fonts/font = ExtResource("2_60mby")
 theme_override_font_sizes/font_size = 12
 
 [node name="CONTROLES" type="VBoxContainer" parent="CenterContainer/Panel/VBoxContainer/TabContainer" unique_id=186102754]
-visible = false
 layout_mode = 2
 tooltip_text = "CONTROLES"
 theme_override_constants/separation = 22
@@ -258,7 +258,8 @@ ESPAÇO  -  ATACAR
 
 HABILIDADE
 
-Q  -  EXPLOSAO
+E - ESCUDO
+  Q - EXPLOSAO
 
 PAUSA
 
