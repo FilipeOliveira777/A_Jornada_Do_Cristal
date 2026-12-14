@@ -1,8 +1,14 @@
+
 extends Control
+
+@onready var menu_container: Control = $CenterContainer/MenuContainer_VBoxContainer
 
 @onready var play_button: Button = $CenterContainer/MenuContainer_VBoxContainer/PlayButton
 @onready var options_button: Button = $CenterContainer/MenuContainer_VBoxContainer/OptionsButton
 @onready var quit_button: Button = $CenterContainer/MenuContainer_VBoxContainer/QuitButton
+
+@onready var instructions_panel: Control = $InstructionsPanel
+@onready var begin_button: Button = $InstructionsPanel/VBoxContainer/BeginButton
 
 @onready var hover_sound: AudioStreamPlayer = $UIHoverSound
 @onready var click_sound: AudioStreamPlayer = $UIClickSound
@@ -12,10 +18,14 @@ func _ready() -> void:
 	play_button.pressed.connect(_on_play_pressed)
 	options_button.pressed.connect(_on_options_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
+	begin_button.pressed.connect(_on_begin_pressed)
 
 	setup_button_animation(play_button)
 	setup_button_animation(options_button)
 	setup_button_animation(quit_button)
+	setup_button_animation(begin_button)
+
+	instructions_panel.hide()
 
 
 func setup_button_animation(button: Button) -> void:
@@ -43,14 +53,28 @@ func animate_button(button: Button, target_scale: Vector2) -> void:
 
 func _on_play_pressed() -> void:
 	click_sound.play()
+	await click_sound.finished
+
+	menu_container.hide()
+	instructions_panel.show()
+
+
+func _on_begin_pressed() -> void:
+	click_sound.play()
+	await click_sound.finished
+
 	get_tree().change_scene_to_file("res://scenes/world/forest.tscn")
 
 
 func _on_options_pressed() -> void:
 	click_sound.play()
+	await click_sound.finished
+
 	get_tree().change_scene_to_file("res://scenes/menus/options_menu.tscn")
 
 
 func _on_quit_pressed() -> void:
 	click_sound.play()
+	await click_sound.finished
+
 	get_tree().quit()

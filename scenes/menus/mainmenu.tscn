@@ -129,7 +129,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxcd2"]
-bg_color = Color(0.09411765, 0.16862746, 0.20784314, 1)
+bg_color = Color(0.09019608, 0.16862746, 0.27450982, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -141,7 +141,40 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4vq5"]
-bg_color = Color(0.14901961, 0.23137255, 0.19607843, 1)
+bg_color = Color(0.09019608, 0.41960785, 0.2627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.46910453, 0.32296538, 0.033295505, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kv6b3"]
+bg_color = Color(0.0627451, 0.3019608, 0.19607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.6509804, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_helce"]
+bg_color = Color(0.14509805, 0.5411765, 0.34509805, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.8784314, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="MainMenu" type="Control" unique_id=2009531098]
 layout_mode = 3
@@ -264,8 +297,7 @@ stream = ExtResource("6_fffel")
 stream = ExtResource("7_uqb0b")
 
 [node name="InstructionsPanel" type="Panel" parent="." unique_id=1178265088]
-visible = false
-custom_minimum_size = Vector2(480, 340)
+custom_minimum_size = Vector2(490, 360)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -290,30 +322,44 @@ theme_override_constants/separation = 27
 
 [node name="Label" type="Label" parent="InstructionsPanel/VBoxContainer" unique_id=437704078]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95686275, 0.83137256, 0.46666667, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_ffyt3")
+theme_override_font_sizes/font_size = 16
 text = "SUA JORNADA COMEÇA!"
 
 [node name="Label2" type="Label" parent="InstructionsPanel/VBoxContainer" unique_id=1643977584]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95686275, 0.83137256, 0.46666667, 1)
-text = "Colete todos os cristais da floresta."
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_ffyt3")
+text = "Colete todos os cristais 
+da floresta"
 
 [node name="Label3" type="Label" parent="InstructionsPanel/VBoxContainer" unique_id=1673693069]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95686275, 0.83137256, 0.46666667, 1)
-text = "Derrote as criaturas pelo caminho."
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_ffyt3")
+text = "Derrote as criaturas 
+pelo caminho"
 
 [node name="Label4" type="Label" parent="InstructionsPanel/VBoxContainer" unique_id=321497441]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95686275, 0.83137256, 0.46666667, 1)
-text = "Use sua espada ( espaço ) e magia ( Q ) para sobreviver."
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_ffyt3")
+text = "Use sua ESPADA ( espaço ),
+magia ( Q ) e ESCUDO  ( E )
+para sobreviver."
 
 [node name="Label5" type="Label" parent="InstructionsPanel/VBoxContainer" unique_id=1149267050]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95686275, 0.83137256, 0.46666667, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_ffyt3")
 text = "Cuidado com sua vida!"
 
 [node name="BeginButton" type="Button" parent="InstructionsPanel/VBoxContainer" unique_id=796224571]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_c4vq5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kv6b3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_helce")
 text = "COMEÇAR A JORNADA"
+icon_alignment = 1
